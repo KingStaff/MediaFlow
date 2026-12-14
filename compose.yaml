@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: mediaflow-local
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+  storage:
+    profiles: ["s3"]
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server /data
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["media:/data"]
+  s3mock:
+    profiles: ["test"]
+    image: adobe/s3mock@sha256:ab01a6946750f451ca215a47e91030695b260e4003b8a5a6201d25029b8fca92
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: mediaflow
+    ports: ["127.0.0.1:9090:9090"]
+volumes:
+  db:
+  media:

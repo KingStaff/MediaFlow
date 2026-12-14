@@ -1,0 +1,8 @@
+node_modules/
+.svelte-kit/
+build/
+bin/
+obj/
+.private/
+.env
+__pycache__/
